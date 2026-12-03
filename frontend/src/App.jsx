@@ -1066,7 +1066,7 @@ export default function App() {
               {!pasteMode && (
                 <div className="field">
                   <label htmlFor="job-title">
-                    Title <span className="muted">(optional)</span>
+                    Title
                   </label>
                   <input
                     id="job-title"
@@ -1145,8 +1145,10 @@ export default function App() {
                 ["description", "requirements", "benefits"].map((name) => (
                   <div className="field" key={name}>
                     <label htmlFor={`job-${name}`}>
-                      {FIELD_LABELS[name]}{" "}
-                      <span className="muted">(optional)</span>
+                      {FIELD_LABELS[name]}
+                      {["requirements", "benefits"].includes(name) && (
+                        <span className="muted"> (optional)</span>
+                      )}
                     </label>
                     <textarea
                       id={`job-${name}`}
